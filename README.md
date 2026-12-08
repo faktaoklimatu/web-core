@@ -66,17 +66,6 @@ Set these in each localized repository (web-cz, web-sk, web-en) under _Settings 
    * _Permissions_ → _Repository permissions_ → _Pull requests_: _Read and write_. Nothing else is needed. _Metadata: Read_ is added automatically.
 3. Click _Generate token_ and copy it. GitHub shows it only once.
 4. If the token shows as _pending_, an organization owner has to approve it: organization _Settings_ → _Personal access tokens_ → _Pending requests_. Until then the token cannot comment.
-5. In each of web-cz, web-sk and web-en, open _Settings_ on travis-ci.com and, under _Environment Variables_, delete the old `GITHUB_TOKEN` and add the new one (all branches, _Display value in build log_ off). Or with the [Travis CLI](https://github.com/travis-ci/travis.rb). `read -s` asks for the token without echoing it, so it doesn't end up in the shell history:
-
-   ```bash
-   read -rs NEW_GITHUB_TOKEN
-   for repo in web-cz web-sk web-en; do
-     travis env set GITHUB_TOKEN "$NEW_GITHUB_TOKEN" --private --com -r "faktaoklimatu/$repo"
-   done
-   unset NEW_GITHUB_TOKEN
-   ```
-
-6. Restart the latest build of any open `preview-*` pull request and check that the comment with the preview URL appears or is updated.
-7. Delete the old token on GitHub, if it hasn't expired already.
+5. In each of web-cz, web-sk and web-en, open _Settings_ on travis-ci.com and, under _Environment Variables_, delete the old `GITHUB_TOKEN` and add the new one (all branches, _Display value in build log_ off).
 
 Pull request comments are posted under the name of the GitHub account that owns the token.
