@@ -28,7 +28,7 @@ fi
 
 FIREBASE_BIN="${FIREBASE_BIN:-./firebase}"
 COMMIT="${TRAVIS_COMMIT:-$(git -C .. rev-parse HEAD)}"
-EXPIRES="7d"
+EXPIRES="14d"
 MARKER="<!-- firebase-preview -->"
 
 # --- Channel name: lowercase letters, digits and hyphens, at most 40 chars ---

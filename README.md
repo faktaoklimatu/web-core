@@ -42,7 +42,7 @@ In Ubuntu 20.10 or higher, you can install all dependencies with `sudo apt insta
 Travis CI builds every push using `.travis.global.yml` from web-core `master`, which each localized repository imports in its `.travis.yml`. The deploy commands themselves (`make deploy-production`, `make deploy-preview`) come from the web-core commit the localized repository's submodule points to.
 
 * `master` is deployed to production on Firebase Hosting.
-* Branches named `preview-*` are deployed to a Firebase Hosting preview channel by `utils/preview.sh`. The channel expires 7 days after the latest deploy. If the branch has an open pull request, the script adds a comment with the preview URL to it, or updates its earlier comment (marked `<!-- firebase-preview -->`). Without an open pull request, the URL is only printed in the Travis log.
+* Branches named `preview-*` are deployed to a Firebase Hosting preview channel by `utils/preview.sh`. The channel expires 14 days after the latest deploy. If the branch has an open pull request, the script adds a comment with the preview URL to it, or updates its earlier comment (marked `<!-- firebase-preview -->`). Without an open pull request, the URL is only printed in the Travis log.
 
 ### Travis environment variables
 
