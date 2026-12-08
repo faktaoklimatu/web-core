@@ -76,7 +76,7 @@ lighthouse: build
 	lhci autorun
 
 deploy-preview:
-	./firebase hosting:channel:deploy $(BRANCH) --only preview
+	BRANCH="$(BRANCH)" FIREBASE_PROJECT="$(CONFIG_FIREBASE_PROJECT)" bash utils/preview.sh
 
 deploy-production:
 	./firebase deploy --only hosting:production
