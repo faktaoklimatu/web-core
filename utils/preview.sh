@@ -96,14 +96,22 @@ if [ -z "$prs" ]; then
   exit 0
 fi
 
-url_list=$(printf -- '- %s\n' $urls)
+# A single URL stays plain; several (one per hosting site) become a list.
+if [ "$(wc -l <<<"$urls")" -eq 1 ]; then
+  url_list=$urls
+else
+  url_list=$(printf -- '- %s\n' $urls)
+fi
+# expireTime is ISO 8601 in UTC (e.g. 2026-12-23T10:15:00.000Z) -> DD-MM-YYYY
+expiry=$(jq -r '[.result[].expireTime] | first // empty
+  | split("T")[0] | split("-") | "\(.[2])-\(.[1])-\(.[0])"' <<<"$deploy_json")
 body=$(cat <<EOF
 $MARKER
-**Firebase preview** of commit $COMMIT:
+Preview:
 
 $url_list
 
-Channel \`$channel\`, expires $EXPIRES after the latest deploy.
+Expires: ${expiry:-in $EXPIRES}
 EOF
 )
 payload=$(jq -n --arg body "$body" '{body: $body}')
